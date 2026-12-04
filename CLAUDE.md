@@ -1,28 +1,28 @@
-# ConveyThis — тестовое задание
+# ConveyThis — test assignment
 
-Лендинг Versalo: статический `site/index.html` (инлайн CSS/JS, без сборки). Спека: `.scratch/landing/spec.md`.
+Versalo landing page: a static `site/index.html` (inline CSS/JS, no build step). Spec: `.scratch/landing/spec.md`.
 
-## Команды
+## Commands
 
-- `npm install` — зависимости (Playwright, serve).
-- `npm run serve` — локальный сервер `site/` на http://localhost:4173.
-- `npm test` — e2e-тесты требований (viewport 390px). Против прода: `BASE_URL=https://dragondev-zp.github.io/versalo-landing/ npm test`.
-- `npm run og` — перегенерировать `site/og-image.png`.
+- `npm install` — dependencies (Playwright, serve).
+- `npm run serve` — local server for `site/` at http://localhost:4173.
+- `npm test` — end-to-end tests for the requirements (390px viewport). Against production: `BASE_URL=https://dragondev-zp.github.io/versalo-landing/ npm test`.
+- `npm run og` — regenerate `site/og-image.png`.
 
 ## Agent skills
 
 ### Issue tracker
 
-Задачи и спеки — локальные markdown-файлы в `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+Issues and specs are local markdown files in `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Стандартные пять ролей (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix), хранятся строкой `Status:` в файле задачи. See `docs/agents/triage-labels.md`.
+The standard five roles (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix), stored as a `Status:` line in the issue file. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` + `docs/adr/` в корне. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
-## Деплой
+## Deployment
 
-Репозиторий: `https://github.com/DragonDev-zp/versalo-landing` (public). GitHub Actions публикует папку `site/` на GitHub Pages: `https://dragondev-zp.github.io/versalo-landing/`. В Pages попадает только статика из `site/`; спеки, задачи и документация живут в репозитории, но не публикуются.
+Repository: `https://github.com/DragonDev-zp/versalo-landing` (public). GitHub Actions publishes the `site/` folder to GitHub Pages: `https://dragondev-zp.github.io/versalo-landing/`. Only the static files in `site/` go to Pages; specs, issues and docs live in the repository but are not published.

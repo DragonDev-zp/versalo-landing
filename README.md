@@ -21,7 +21,7 @@ One-page landing for **Versalo**, a fictional Shopify app that translates a stor
 
 ## Stack
 
-Plain HTML with inline CSS and JS: no framework, no build step, no external requests. One self-hosted variable font for headings ([Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL OFL, 41 KB, `font-display: optional`), system fonts for body text, SVG icons, a single PNG for Open Graph. Animations are CSS-only (transform and opacity) and turn off under `prefers-reduced-motion`.
+Plain HTML with inline CSS and JS: no framework, no build step, no external requests. One self-hosted variable font for headings ([Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL OFL, `font-display: optional`; trimmed to weights 700–800 and Latin-1 glyphs, 26 KB), system fonts for body text, SVG icons, a single PNG for Open Graph. Animations are CSS-only (transform and opacity) and turn off under `prefers-reduced-motion`.
 
 The first published design is kept as the [`v1.0-baseline`](https://github.com/DragonDev-zp/versalo-landing/releases/tag/v1.0-baseline) release.
 
@@ -33,6 +33,14 @@ npm run serve   # http://localhost:4173
 npm test        # Playwright tests at 390px viewport
 BASE_URL=https://dragondev-zp.github.io/versalo-landing/ npm test   # against production
 npm run og      # regenerate site/og-image.png
+```
+
+The heading font was trimmed from the Fontsource `latin-wght` file with [fonttools](https://github.com/fonttools/fonttools):
+
+```sh
+fonttools varLib.instancer bricolage-grotesque-latin-wght-normal.woff2 wght=700:800 -o brico.ttf
+pyftsubset brico.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2019,U+20AC" \
+  --layout-features='kern,liga,calt' --flavor=woff2 --output-file=site/fonts/bricolage-grotesque.woff2
 ```
 
 Every push to `main` runs the tests in GitHub Actions and, if they pass, publishes `site/` to GitHub Pages.

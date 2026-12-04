@@ -124,10 +124,22 @@ Tests run locally against `site/`, and once more against the production URL befo
 
 ## Comments
 
-### 2026-12-04: result
+### 2026-12-04: result (v1, first design)
 
 - Published: https://dragondev-zp.github.io/versalo-landing/ (deployed with GitHub Actions, tests run before deployment).
 - Playwright: 8/8 tests pass locally and against the production URL.
 - PageSpeed Insights, Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. FCP 0.8 s, LCP 0.8 s, TBT 0 ms, CLS 0.
 
-![PageSpeed Insights, mobile](../../docs/img/pagespeed-mobile.png)
+![PageSpeed Insights, mobile, v1](../../docs/img/pagespeed-mobile-v1.png)
+
+### 2026-12-04: redesign (v2, current)
+
+- The first design was too grey, so it got a second, improved version. v1 is kept as release `v1.0-baseline` and branch `design-v1`; v2 is tag `v2.0-redesign`.
+- Palette: sky background, turquoise accent `#2dd4e0`, deep teal `#062a33` for text and the Starter card, raspberry `#c2185b` for errors.
+- Headings use Bricolage Grotesque, self-hosted and trimmed to weights 700–800 and Latin-1 (26 KB, `font-display: optional`).
+- Hero storefront cycles a product through EN, DE, FR, ES, JA and PT with CSS-only animation; a list shows all 30 languages in their own scripts; benefit blocks get mini UI vignettes aligned with `subgrid`.
+- Form: errors get an icon and a short shake; success shows an animated check.
+- All motion uses transform and opacity only and is turned off under `prefers-reduced-motion`.
+- PageSpeed Insights, Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. FCP 0.8 s, LCP 0.8 s, TBT 0 ms, CLS 0, Speed Index 2.3 s.
+
+![PageSpeed Insights, mobile, v2](../../docs/img/pagespeed-mobile-v2.png)

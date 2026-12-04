@@ -239,7 +239,8 @@ a { color: var(--teal); }
   .store { max-width: 470px; padding: 18px; }
   .product { grid-template-columns: 150px 1fr; gap: 22px; }
   .copy b { font-size: 26px; }
-  .benefits { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .benefits { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .benefit { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
   .pricing-wrap, .signup { grid-template-columns: 1fr 1fr; gap: 64px; }
   .section { padding: 112px 0; }
 }

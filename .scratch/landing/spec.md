@@ -1,6 +1,6 @@
 # Spec: Versalo landing page
 
-Status: ready-for-agent
+Status: resolved
 
 ## Задача
 
@@ -120,3 +120,13 @@ Status: ready-for-agent
 - Стиль сдержанный: светлая тема, акцент #2448d8, системные шрифты.
 - Финальный копирайт (hero, benefits, Starter, форма, SEO) — в `site/index.html`; тексты в разделах выше были черновиком.
 - Тесты гоняются в GitHub Actions перед деплоем; при падении деплой не происходит.
+
+## Comments
+
+### 2026-12-04: результат
+
+- Опубликовано: https://dragondev-zp.github.io/versalo-landing/ (деплой через GitHub Actions, тесты перед деплоем).
+- Playwright: 8/8 тестов проходят локально и против боевого URL.
+- PageSpeed Insights, Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100. FCP 0.8 s, LCP 0.8 s, TBT 0 ms, CLS 0.
+
+![PageSpeed Insights, mobile](../../docs/img/pagespeed-mobile.png)

@@ -1,6 +1,13 @@
 # ConveyThis — тестовое задание
 
-Стек и команды запуска появятся после спеки (`.scratch/<feature>/spec.md`).
+Лендинг Versalo: статический `site/index.html` (инлайн CSS/JS, без сборки). Спека: `.scratch/landing/spec.md`.
+
+## Команды
+
+- `npm install` — зависимости (Playwright, serve).
+- `npm run serve` — локальный сервер `site/` на http://localhost:4173.
+- `npm test` — e2e-тесты требований (viewport 390px). Против прода: `BASE_URL=https://dragondev-zp.github.io/versalo-landing/ npm test`.
+- `npm run og` — перегенерировать `site/og-image.png`.
 
 ## Agent skills
 

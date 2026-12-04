@@ -1,0 +1,13 @@
+{
+  "name": "versalo-landing",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve site -l 4173",
+    "test": "playwright test",
+    "og": "node scripts/og-image.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "serve": "^14.2.4"
+  }
+}

@@ -16,153 +16,238 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Versalo: Sell in 30 languages by Friday">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#dff6fa">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: optional;
+}
 :root {
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --bg: #ffffff;
-  --soft: #f6f8fb;
-  --accent: #2448d8;
-  --accent-ink: #1b37a8;
-  --accent-soft: #eef2ff;
-  --error: #b42318;
-  --ok: #067647;
-  --ok-soft: #ecfdf3;
-  --radius: 14px;
+  --bg: #f4fbfc;
+  --sky: #dff6fa;
+  --ink: #0b3440;
+  --muted: #4a6a73;
+  --deep: #062a33;
+  --turquoise: #2dd4e0;
+  --turquoise-soft: #c9f3f6;
+  --teal: #0b6b78;
+  --raspberry: #c2185b;
+  --raspberry-soft: #fde7ef;
+  --line: #cfe7ec;
+  --display: "Bricolage", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-}
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
-p { margin: 0; }
-a { color: var(--accent); }
-.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+body { margin: 0; font: 17px/1.6 var(--body); color: var(--ink); background: var(--bg); }
+h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1.05; letter-spacing: -0.025em; }
+p, ul, ol { margin: 0; }
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 12px 22px;
-  font: inherit; font-weight: 600; text-decoration: none;
-  color: #fff; background: var(--accent);
-  border: 0; border-radius: 10px; cursor: pointer;
-  transition: background-color .15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 14px 26px;
+  font: 600 17px/1 var(--body); text-decoration: none;
+  color: var(--deep); background: var(--turquoise);
+  border: 0; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgba(13, 160, 175, .8);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
-.btn:hover { background: var(--accent-ink); }
-.btn--ghost { color: var(--accent); background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
-.btn--ghost:hover { background: var(--accent-soft); }
-:focus-visible { outline: 3px solid #93a8ff; outline-offset: 2px; }
+.btn:hover { background: #5ee2eb; transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(13, 160, 175, .9); }
+.btn:active { transform: translateY(0); }
+.btn--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--quiet:hover { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* Header */
-.header { border-bottom: 1px solid var(--line); }
-.header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
-.header .btn { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+.header { position: relative; z-index: 1; }
+.header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.header .btn { min-height: 42px; padding: 10px 18px; font-size: 15px; box-shadow: none; }
 
 /* Hero */
-.hero { padding: 56px 0 64px; }
-.hero .wrap { display: grid; gap: 48px; align-items: center; }
-.eyebrow {
-  display: inline-block; margin-bottom: 18px; padding: 4px 12px;
-  font-size: 14px; font-weight: 600; color: var(--accent-ink);
-  background: var(--accent-soft); border-radius: 999px;
+.hero {
+  position: relative; overflow: hidden;
+  margin-top: -76px; padding: 124px 0 72px;
+  background: linear-gradient(180deg, var(--sky) 0%, #eefafc 62%, var(--bg) 100%);
 }
-.hero h1 { font-size: clamp(38px, 9vw, 64px); font-weight: 800; }
-.lead { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 34em; }
-.hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.trust { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.hero::before {
+  content: ""; position: absolute; inset: 10% -25% 0 35%;
+  background: radial-gradient(closest-side, rgba(45, 212, 224, .28), rgba(45, 212, 224, 0));
+  pointer-events: none;
+}
+.hero .wrap { position: relative; display: grid; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(46px, 12.5vw, 88px); font-weight: 800; line-height: .98; letter-spacing: -0.04em; max-width: 9.5em; }
+.lead { margin-top: 24px; font-size: 19px; color: var(--muted); max-width: 32em; }
+.hero-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.assurances { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; font-size: 15px; color: var(--muted); }
+.assurances li { display: inline-flex; align-items: center; gap: 6px; }
+.assurances svg { color: var(--teal); flex: none; }
 
-.preview {
-  background: var(--soft); border: 1px solid var(--line); border-radius: 20px;
-  padding: 20px; display: grid; gap: 12px;
+/* Hero storefront: the translation loop */
+.store {
+  position: relative; max-width: 420px; width: 100%; justify-self: center;
+  background: #fff; border-radius: 28px; padding: 14px;
+  box-shadow: 0 30px 60px -30px rgba(6, 42, 51, .45), 0 0 0 1px rgba(11, 52, 64, .06);
 }
-.preview-row {
-  display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+.tabs { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); padding: 4px; border-radius: 999px; background: var(--bg); font: 700 13px/1 var(--body); color: var(--muted); }
+.tabs span { position: relative; z-index: 1; display: grid; place-items: center; height: 30px; }
+.tabs::before {
+  content: ""; position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 6); height: 30px;
+  border-radius: 999px; background: var(--turquoise);
+  animation: tab 15s infinite;
 }
-.preview-row b {
-  display: grid; place-items: center; height: 32px; border-radius: 8px;
-  font-size: 13px; color: var(--accent-ink); background: var(--accent-soft);
+.product { margin-top: 14px; display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+.product-photo { aspect-ratio: 1; border-radius: 18px; background: linear-gradient(160deg, #e8f7f9, #bfeef3); display: grid; place-items: center; }
+.copies { display: grid; }
+.copy { grid-area: 1 / 1; opacity: 0; animation: swap 15s infinite both; animation-delay: calc(var(--i) * 2.5s); }
+.copy:first-child { opacity: 1; }
+.copy b { display: block; font: 700 20px/1.2 var(--display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.copy small { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.copy .buy { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 14px; font-weight: 600; }
+.store-foot { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--bg); display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
+.store-foot strong { color: var(--teal); }
+@keyframes tab {
+  0%, 15% { transform: translateX(0); }
+  16.67%, 31.67% { transform: translateX(100%); }
+  33.33%, 48.33% { transform: translateX(200%); }
+  50%, 65% { transform: translateX(300%); }
+  66.67%, 81.67% { transform: translateX(400%); }
+  83.33%, 98.33% { transform: translateX(500%); }
+  100% { transform: translateX(0); }
 }
-.preview-row span { min-width: 0; overflow-wrap: anywhere; }
-.preview-row small { display: block; color: var(--muted); font-size: 13px; }
-.preview-foot { font-size: 13px; color: var(--muted); text-align: center; }
+@keyframes swap {
+  0% { opacity: 0; transform: translateY(10px); }
+  2%, 15% { opacity: 1; transform: none; }
+  16.67%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Languages */
+.langs { padding: 64px 0 24px; }
+.langs h2 { font-size: clamp(26px, 5.5vw, 34px); font-weight: 700; }
+.langs ul { margin-top: 20px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: clamp(18px, 3.6vw, 22px); color: var(--muted); }
+.langs li:nth-child(5n + 1) { color: var(--ink); }
 
 /* Sections */
-.section { padding: 72px 0; }
-.section--soft { background: var(--soft); border-block: 1px solid var(--line); }
-.section-head { max-width: 40em; margin-bottom: 36px; }
-.section-head h2 { font-size: clamp(28px, 6vw, 40px); font-weight: 750; }
-.section-head p { margin-top: 12px; color: var(--muted); font-size: 18px; }
+.section { padding: 80px 0; }
+.section-head { max-width: 38em; margin-bottom: 44px; }
+.section-head h2 { font-size: clamp(34px, 7.5vw, 56px); font-weight: 750; }
+.section-head p { margin-top: 14px; font-size: 19px; color: var(--muted); }
 
-.benefits { display: grid; gap: 20px; }
-.benefit { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-.benefit-icon {
-  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px;
-  border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+/* Benefits */
+.benefits { display: grid; gap: 48px; }
+.benefit h3 { margin-top: 22px; font-size: 24px; font-weight: 700; letter-spacing: -0.015em; }
+.benefit p { margin-top: 10px; color: var(--muted); }
+.vignette {
+  min-height: 168px; padding: 20px; border-radius: 22px; background: #fff;
+  box-shadow: 0 0 0 1px var(--line); display: grid; align-content: center; gap: 12px; font-size: 15px;
 }
-.benefit h3 { font-size: 20px; margin-bottom: 10px; }
-.benefit p { color: var(--muted); }
+.v-btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 600; }
+.v-bar { height: 8px; border-radius: 999px; background: var(--turquoise-soft); overflow: hidden; }
+.v-bar i { display: block; height: 100%; width: 100%; background: var(--turquoise); border-radius: inherit; }
+.v-note { color: var(--muted); font-size: 14px; }
+.v-url { color: var(--teal); font-size: 14px; overflow-wrap: anywhere; }
+.v-title { font: 600 18px/1.3 var(--body); color: #1a4fd8; }
+.v-snippet { color: var(--muted); font-size: 14px; }
+.v-hreflang { display: flex; flex-wrap: wrap; gap: 6px; }
+.v-hreflang span { padding: 3px 10px; border-radius: 999px; background: var(--bg); box-shadow: 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; color: var(--teal); }
+.v-edit { padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.v-edit del { color: var(--muted); }
+.v-edit ins { text-decoration: none; background: var(--turquoise-soft); border-radius: 4px; padding: 0 3px; }
+.v-lock { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); font-size: 14px; font-weight: 600; }
 
 /* Pricing */
-.pricing { display: grid; gap: 32px; align-items: start; }
+.pricing-wrap { display: grid; gap: 36px; align-items: center; }
 .plan {
-  background: #fff; border: 2px solid var(--accent); border-radius: 20px;
-  padding: 32px 28px; box-shadow: 0 12px 32px -16px rgba(36, 72, 216, .35);
-  max-width: 440px; width: 100%;
+  position: relative; overflow: hidden; justify-self: center; width: 100%; max-width: 460px;
+  padding: 36px 30px; border-radius: 30px; color: #e6f7f9; background: var(--deep);
+  box-shadow: 0 40px 70px -40px rgba(6, 42, 51, .8);
 }
-.plan-name { font-size: 22px; }
-.plan-tag { margin-top: 6px; color: var(--muted); }
-.plan-price { margin: 22px 0 24px; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
-.plan ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
-.plan li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-.plan li svg { margin-top: 3px; color: var(--ok); }
+.plan::before {
+  content: ""; position: absolute; top: -40%; right: -30%; width: 80%; aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(45, 212, 224, .35), transparent); pointer-events: none;
+}
+.plan > * { position: relative; }
+.plan-name { font-size: 28px; font-weight: 700; color: #fff; }
+.plan-tag { margin-top: 6px; color: #9cc3cb; }
+.plan-price { margin: 26px 0 28px; font: 800 64px/1 var(--display); letter-spacing: -0.04em; color: var(--turquoise); }
+.plan ul { list-style: none; padding: 0; margin-bottom: 32px; display: grid; gap: 14px; }
+.plan li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; }
+.plan li svg { margin-top: 4px; color: var(--turquoise); }
 .plan .btn { width: 100%; }
-.micro { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+.plan .micro { color: #9cc3cb; }
+.micro { margin-top: 14px; font-size: 14px; text-align: center; color: var(--muted); }
 
 /* Signup */
-.signup { display: grid; gap: 32px; }
-.form-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; max-width: 480px; width: 100%; }
+.signup-section { background: linear-gradient(180deg, var(--bg), var(--sky)); }
+.signup { display: grid; gap: 40px; align-items: start; }
+.steps { margin-top: 28px; padding: 0; list-style: none; display: grid; gap: 18px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  font: 700 17px/1 var(--display); color: var(--deep); background: var(--turquoise-soft);
+}
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: 16px; }
+.form-card {
+  width: 100%; max-width: 480px; justify-self: center; padding: 30px 26px; border-radius: 28px; background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(6, 42, 51, .5), 0 0 0 1px rgba(11, 52, 64, .06);
+}
+.form-card h3 { font-size: 26px; font-weight: 700; margin-bottom: 22px; }
 .field { margin-bottom: 20px; }
-.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.field label { display: block; margin-bottom: 7px; font-weight: 600; }
 .field input {
-  display: block; width: 100%; min-height: 48px; padding: 10px 14px;
-  font: inherit; color: var(--ink); background: #fff;
-  border: 1.5px solid #cbd5e1; border-radius: 10px;
+  display: block; width: 100%; min-height: 52px; padding: 12px 16px;
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 2px solid transparent; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line);
+  transition: border-color .15s ease, background-color .15s ease;
 }
-.field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #c7d2fe; }
-.field input[aria-invalid="true"] { border-color: var(--error); }
-.field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px #fecdca; }
-.error { margin-top: 6px; font-size: 14px; color: var(--error); }
+.field input::placeholder { color: #6f8b92; }
+.field input:focus { outline: none; border-color: var(--turquoise); background: #fff; }
+.field input[aria-invalid="true"] { border-color: var(--raspberry); background: var(--raspberry-soft); }
+.field input.shake { animation: shake .35s ease; }
+.error { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--raspberry); }
 .error:empty { display: none; }
-.form-card .btn { width: 100%; }
-.success {
-  padding: 20px; border-radius: 12px; color: var(--ok); background: var(--ok-soft);
-  font-weight: 600; overflow-wrap: anywhere;
+.error::before {
+  content: "!"; flex: none; margin-top: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  font-size: 12px; font-weight: 800; color: #fff; background: var(--raspberry);
 }
+.form-card .btn { width: 100%; }
+.success { text-align: center; padding: 18px 4px 8px; overflow-wrap: anywhere; }
+.success svg { display: block; margin: 0 auto 16px; }
+.success circle { fill: var(--turquoise-soft); }
+.success path { fill: none; stroke: var(--teal); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .15s ease forwards; }
+.success p { font: 700 22px/1.3 var(--display); letter-spacing: -0.01em; }
+.success p + p { margin-top: 8px; font: 400 16px/1.5 var(--body); color: var(--muted); }
 [hidden] { display: none !important; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* Footer */
-.footer { padding: 32px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-.footer p + p { margin-top: 4px; }
+.footer { padding: 36px 0 44px; background: var(--sky); font-size: 14px; color: var(--muted); }
+.footer .wrap { display: grid; gap: 6px; }
 
-@media (min-width: 768px) {
-  .hero { padding: 88px 0 96px; }
-  .hero .wrap { grid-template-columns: 1.15fr .85fr; }
-  .benefits { grid-template-columns: repeat(3, 1fr); }
-  .pricing, .signup { grid-template-columns: 1fr 1fr; }
-  .pricing .plan, .signup .form-card { justify-self: end; }
-  .section { padding: 96px 0; }
+@media (min-width: 820px) {
+  .hero { padding: 150px 0 112px; }
+  .hero .wrap { grid-template-columns: 1.1fr .9fr; }
+  .store { max-width: 470px; padding: 18px; }
+  .product { grid-template-columns: 150px 1fr; gap: 22px; }
+  .copy b { font-size: 26px; }
+  .benefits { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .pricing-wrap, .signup { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .section { padding: 112px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .copy:not(:first-child) { display: none; }
+  .success path { stroke-dashoffset: 0; }
 }
 </style>
 </head>
@@ -170,7 +255,7 @@ a { color: var(--accent); }
 <header class="header">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Versalo home">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2448d8"/><path d="M9 10l7 13 7-13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#062a33"/><path d="M9 10l7 13 7-13" fill="none" stroke="#2dd4e0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Versalo
     </a>
     <a class="btn" href="#signup">Start free trial</a>
@@ -181,26 +266,54 @@ a { color: var(--accent); }
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Shopify translation app</span>
         <h1>Sell in 30 languages by Friday</h1>
         <p class="lead">Versalo translates your whole Shopify store (products, checkout, emails) in one click. Launch in new markets this week, with no developers and no copy-pasting.</p>
         <div class="hero-cta">
           <a class="btn" href="#signup">Translate my store</a>
-          <a class="btn btn--ghost" href="#pricing">See pricing</a>
+          <a class="btn btn--quiet" href="#pricing">See pricing</a>
         </div>
-        <p class="trust">14-day free trial · No credit card · Installs in 2 minutes</p>
+        <ul class="assurances">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>14-day free trial</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No credit card</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Installs in 2 minutes</li>
+        </ul>
       </div>
-      <div class="preview" aria-hidden="true">
-        <div class="preview-row"><b>EN</b><span>Linen summer shirt<small>Add to cart · $48</small></span></div>
-        <div class="preview-row"><b>DE</b><span>Leinen-Sommerhemd<small>In den Warenkorb · 44 €</small></span></div>
-        <div class="preview-row"><b>FR</b><span>Chemise d’été en lin<small>Ajouter au panier · 44 €</small></span></div>
-        <div class="preview-row"><b>JA</b><span>リネンのサマーシャツ<small>カートに追加 · ¥7,200</small></span></div>
-        <p class="preview-foot">+ 26 more languages</p>
+
+      <div class="store" aria-hidden="true">
+        <div class="tabs"><span>EN</span><span>DE</span><span>FR</span><span>ES</span><span>JA</span><span>PT</span></div>
+        <div class="product">
+          <div class="product-photo">
+            <svg width="72" height="72" viewBox="0 0 64 64"><path d="M22 8l10 6 10-6 14 8-6 12-6-3v31H18V25l-6 3-6-12z" fill="#fff" stroke="#0b6b78" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 14v42" stroke="#2dd4e0" stroke-width="2.5" stroke-dasharray="3 4"/></svg>
+          </div>
+          <div class="copies">
+            <div class="copy" style="--i:0"><b>Linen summer shirt</b><small>Free shipping over $60</small><span class="buy">Add to cart · $48</span></div>
+            <div class="copy" style="--i:1"><b>Leinen-Sommerhemd</b><small>Gratisversand ab 55 €</small><span class="buy">In den Warenkorb · 44 €</span></div>
+            <div class="copy" style="--i:2"><b>Chemise d’été en lin</b><small>Livraison offerte dès 55 €</small><span class="buy">Ajouter au panier · 44 €</span></div>
+            <div class="copy" style="--i:3"><b>Camisa de lino de verano</b><small>Envío gratis desde 55 €</small><span class="buy">Añadir al carrito · 44 €</span></div>
+            <div class="copy" style="--i:4"><b>リネンのサマーシャツ</b><small>¥9,000以上で送料無料</small><span class="buy">カートに追加 · ¥7,200</span></div>
+            <div class="copy" style="--i:5"><b>Camisa de linho de verão</b><small>Frete grátis acima de R$300</small><span class="buy">Adicionar ao carrinho · R$260</span></div>
+          </div>
+        </div>
+        <div class="store-foot"><span>Checkout and emails</span><strong>Translated</strong></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft" aria-labelledby="benefits-title">
+  <section class="langs" aria-labelledby="langs-title">
+    <div class="wrap">
+      <h2 id="langs-title">30 languages, each in its own words</h2>
+      <ul>
+        <li lang="en">English</li><li lang="de">Deutsch</li><li lang="fr">Français</li><li lang="es">Español</li><li lang="it">Italiano</li>
+        <li lang="pt">Português</li><li lang="nl">Nederlands</li><li lang="pl">Polski</li><li lang="cs">Čeština</li><li lang="sv">Svenska</li>
+        <li lang="da">Dansk</li><li lang="nb">Norsk</li><li lang="fi">Suomi</li><li lang="el">Ελληνικά</li><li lang="tr">Türkçe</li>
+        <li lang="ro">Română</li><li lang="hu">Magyar</li><li lang="uk">Українська</li><li lang="ar">العربية</li><li lang="he">עברית</li>
+        <li lang="hi">हिन्दी</li><li lang="th">ไทย</li><li lang="vi">Tiếng Việt</li><li lang="id">Bahasa Indonesia</li><li lang="ms">Bahasa Melayu</li>
+        <li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hans">简体中文</li><li lang="zh-Hant">繁體中文</li><li lang="ca">Català</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="benefits-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="benefits-title">Go global without the busywork</h2>
@@ -208,17 +321,29 @@ a { color: var(--accent); }
       </div>
       <div class="benefits">
         <article class="benefit" data-benefit>
-          <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <div class="vignette" aria-hidden="true">
+            <span class="v-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Translate store</span>
+            <span class="v-bar"><i></i></span>
+            <span class="v-note">1,248 products, 36 pages, checkout and 12 emails done</span>
+          </div>
           <h3>One click, whole store</h3>
           <p>Products, collections, pages, checkout and order emails are translated together. Install, pick your languages, publish. Customers shop in their own language from the first visit.</p>
         </article>
         <article class="benefit" data-benefit>
-          <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <div class="vignette" aria-hidden="true">
+            <span class="v-url">yourstore.com/de/leinen-sommerhemd</span>
+            <span class="v-title">Leinen-Sommerhemd – Your Store</span>
+            <span class="v-snippet">Leichtes Hemd aus 100 % Leinen. Gratisversand ab 55 €.</span>
+            <span class="v-hreflang"><span>hreflang de</span><span>fr</span><span>es</span><span>ja</span></span>
+          </div>
           <h3>Get found in local search</h3>
           <p>Each language gets its own URL (/de, /fr, /es) with hreflang tags set for you. Google shows the right version to the right shoppers, so new markets find you.</p>
         </article>
         <article class="benefit" data-benefit>
-          <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div>
+          <div class="vignette" aria-hidden="true">
+            <span class="v-edit"><del>Ajouter au panier</del><br><ins>Je le veux</ins></span>
+            <span class="v-lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Locked phrase, kept on every update</span>
+          </div>
           <h3>Your words, your call</h3>
           <p>Edit any translation in a simple visual editor and lock the phrases you care about. New products are translated automatically as soon as you add them.</p>
         </article>
@@ -227,7 +352,7 @@ a { color: var(--accent); }
   </section>
 
   <section class="section" id="pricing" aria-labelledby="pricing-title">
-    <div class="wrap pricing">
+    <div class="wrap pricing-wrap">
       <div class="section-head">
         <h2 id="pricing-title">Simple pricing. Start small, grow anywhere.</h2>
         <p>One plan with everything you need to open your first international markets.</p>
@@ -244,19 +369,27 @@ a { color: var(--accent); }
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Visual editor with auto-translation of new products</li>
         </ul>
         <a class="btn" href="#signup">Start 14-day free trial</a>
-        <p class="micro">No credit card required · Cancel anytime</p>
+        <p class="micro">No credit card required. Cancel anytime.</p>
       </article>
     </div>
   </section>
 
-  <section class="section section--soft" id="signup" aria-labelledby="signup-title">
+  <section class="section signup-section" id="signup" aria-labelledby="signup-title">
     <div class="wrap signup">
-      <div class="section-head">
-        <h2 id="signup-title">Start selling worldwide</h2>
-        <p>Tell us where to send your setup link. Your store can be multilingual in minutes.</p>
+      <div>
+        <div class="section-head">
+          <h2 id="signup-title">Start selling worldwide</h2>
+          <p>Tell us where to send your setup link. Your store can be multilingual in minutes.</p>
+        </div>
+        <ol class="steps">
+          <li><p><strong>Get your setup link</strong><span>It lands in your inbox right after you sign up.</span></p></li>
+          <li><p><strong>Install Versalo on Shopify</strong><span>Pick your languages. No theme edits needed.</span></p></li>
+          <li><p><strong>Publish by Friday</strong><span>Review the translations, then switch new markets on.</span></p></li>
+        </ol>
       </div>
       <div class="form-card">
         <form id="signup-form" novalidate>
+          <h3>Try Starter free for 14 days</h3>
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" aria-describedby="name-error">
@@ -270,7 +403,11 @@ a { color: var(--accent); }
           <button class="btn" type="submit">Get my free trial</button>
           <p class="micro">We’ll only use your email for your trial and product updates. Unsubscribe anytime.</p>
         </form>
-        <p class="success" id="signup-success" role="status" aria-live="polite" hidden></p>
+        <div class="success" id="signup-success" role="status" aria-live="polite" tabindex="-1" hidden>
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M20 33l8 8 16-17"/></svg>
+          <p id="success-title"></p>
+          <p>Your setup link is on its way. Check your inbox.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -300,7 +437,9 @@ a { color: var(--accent); }
   }
 
   Object.keys(rules).forEach(function (name) {
-    form.elements[name].addEventListener('input', function () { setError(this, ''); });
+    var input = form.elements[name];
+    input.addEventListener('input', function () { setError(this, ''); });
+    input.addEventListener('animationend', function () { this.classList.remove('shake'); });
   });
 
   form.addEventListener('submit', function (event) {
@@ -310,15 +449,19 @@ a { color: var(--accent); }
       var input = form.elements[name];
       var message = rules[name](input.value.trim());
       setError(input, message);
-      if (message && !firstInvalid) firstInvalid = input;
+      if (message) {
+        input.classList.remove('shake');
+        void input.offsetWidth;
+        input.classList.add('shake');
+        if (!firstInvalid) firstInvalid = input;
+      }
     });
     if (firstInvalid) { firstInvalid.focus(); return; }
 
     window.dataLayer.push({event: "generate_lead", plan: "starter"});
-    success.textContent = 'Thanks, ' + form.elements.name.value.trim() + '. Your setup link is on its way. Check your inbox.';
+    document.getElementById('success-title').textContent = 'Thanks, ' + form.elements.name.value.trim() + '.';
     form.hidden = true;
     success.hidden = false;
-    success.setAttribute('tabindex', '-1');
     success.focus();
   });
 })();

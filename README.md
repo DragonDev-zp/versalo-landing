@@ -21,7 +21,9 @@ One-page landing for **Versalo**, a fictional Shopify app that translates a stor
 
 ## Stack
 
-Plain HTML with inline CSS and JS: no framework, no build step, no external requests. System fonts, SVG icons, a single PNG for Open Graph.
+Plain HTML with inline CSS and JS: no framework, no build step, no external requests. One self-hosted variable font for headings ([Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL OFL, 41 KB, `font-display: optional`), system fonts for body text, SVG icons, a single PNG for Open Graph. Animations are CSS-only (transform and opacity) and turn off under `prefers-reduced-motion`.
+
+The first published design is kept as the [`v1.0-baseline`](https://github.com/DragonDev-zp/versalo-landing/releases/tag/v1.0-baseline) release.
 
 ## Development
 
